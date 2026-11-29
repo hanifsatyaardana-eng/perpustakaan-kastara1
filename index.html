@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>PERPUSTAKAAN | KASTARA</title>
+    <link rel="icon" href="kastara logo web.png" type="image/png">
+    <script>
+      /* Pasang tema tersimpan (atau tema sistem) sebelum halaman tampil, agar tidak berkedip */
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem("perpus-theme"); } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261131">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+    <!-- Ikon orang (penulis) -->
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/>
+    </symbol>
+
+    <symbol id="i-lg-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+        <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/>
+    </symbol>
+
+    <!-- Kunci -->
+    <symbol id="i-lg-lock" viewBox="0 0 24 24">
+      <rect x="5" y="11" width="14" height="10" rx="2"/>
+        <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+    </symbol>
+
+    <!-- Mata terbuka -->
+    <symbol id="i-eye" viewBox="0 0 24 24">
+      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+        <circle cx="12" cy="12" r="3"/>
+    </symbol>
+    
+    <!-- Mata dicoret -->
+    <symbol id="i-eye-off" viewBox="0 0 24 24">
+      <path d="M3 3l18 18"/>
+        <path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.7C3.9 8.5 2 12 2 12s3.6 7 10 7c1.8 0 3.4-.5 4.8-1.2"/>
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>
+    </symbol>
+
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M20 20l-3.5-3.5"/>
+  </symbol>
+
+    <!-- Keluar -->
+    <symbol id="i-out" viewBox="0 0 24 24">
+      <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/>
+      <path d="M15 8l4 4-4 4M19 12H9"/>
+    </symbol>
+  </svg>
+
+  <!-- ===================== HALAMAN LOGIN ===================== -->
+
+  <section class="login" id="login">
+    <main class="lcard">
+      <div class="llogo">
+        <img src="kastara logo web.png" alt="Logo KASTARA">
+      </div>
+
+      <h1>Perpustakaan<br>KASTARA</h1>
+      <p class="lsub" id="lsub">Masuk sebagai Mahasiswa</p>
+
+      <!-- Pilihan masuk sebagai Mahasiswa / Admin (di luar form agar tidak ikut terkirim) -->
+      <div class="peran" role="radiogroup" aria-label="Masuk sebagai">
+        <input class="sr" type="radio" name="peran" id="peran-mhs" value="mahasiswa" checked>
+        <label for="peran-mhs">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lg-user"/></svg>
+          Mahasiswa
+        </label>
+        <input class="sr" type="radio" name="peran" id="peran-admin" value="admin">
+        <label for="peran-admin">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"/><path d="M9 12l2 2 4-4"/></svg>
+          Admin
+        </label>
+      </div>
+
+      <form action="#katalog" method="get">
+        
+        <!-- Username -->
+        <label class="sr" for="u">Username</label>
+        <div class="inp">
+          <svg class="ico ico-l" aria-hidden="true"><use href="#i-lg-user"/></svg>
+          <input class="field" id="u" type="text" placeholder="Username mahasiswa" required pattern="mahasiswa|admin" title="Username salah. Gunakan mahasiswa atau admin." autocomplete="username">
+        </div>
+
+        <!-- Password -->
+        <label class="sr" for="p">Password</label>
+        <div class="inp">
+          <svg class="ico ico-l" aria-hidden="true"><use href="#i-lg-lock"/></svg>
+
+          <input class="sr" type="checkbox" id="lihat">
+          <input class="field pass" id="p" type="text" placeholder="Password" required pattern="mhs123|admin123" title="Password salah. Periksa akun contoh di bawah." autocomplete="current-password">
+
+          <label class="eye" for="lihat" title="Tampilkan atau sembunyikan password">
+          <svg class="ico e-on" aria-hidden="true"><use href="#i-eye"/></svg>
+          <svg class="ico e-off" aria-hidden="true"><use href="#i-eye-off"/></svg>
+          <span class="sr">Tampilkan password</span>
+          </label>
+        </div>
+
+        <label class="remember"><input type="checkbox"> Ingat Saya</label>
+
+        <button class="lbtn" type="submit">Masuk</button>
+
+        <div class="links">
+          <a class="forgot" href="#login">Lupa Password?</a>
+          <a class="signup" href="#login">Daftar</a>
+        </div>
+      </form>
+    </main>
+  </section>
+
+  <!-- ===================== APLIKASI ===================== -->
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+
+    <!-- Buku -->
+    <symbol id="i-buku" viewBox="0 0 24 24">
+      <path d="M12 6.5C10.4 5.3 8.2 4.8 5.5 4.8 4.1 4.8 3 5 2 5.4v13.4c1-.4 2.1-.6 3.5-.6 2.7 0 4.9.5 6.5 1.7V6.5zm1 0v13.4c1.6-1.2 3.8-1.7 6.5-1.7 1.4 0 2.5.2 3.5.6V5.4c-1-.4-2.1-.6-3.5-.6-2.7 0-4.9.5-6.5 1.7z"/>
+    </symbol>
+
+    <!-- E-book -->
+    <symbol id="i-ebook" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" d="M6 2h8l5 5v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM8 12h8v1.6H8zm0 3.5h8v1.6H8z"/>
+    </symbol>
+
+    <!-- Audiobook -->
+    <symbol id="i-audio" viewBox="0 0 24 24">
+      <path d="M12 3a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-1a7 7 0 0 1 14 0v1h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1a3 3 0 0 0 3-3v-6a9 9 0 0 0-9-9z"/>
+    </symbol>
+
+    <!-- Video -->
+    <symbol id="i-video" viewBox="0 0 24 24">
+      <path d="M8 5v14l11-7z"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <img src="kastara logo web.png" alt="Logo KASTARA">
+        <div class="bx"><small>PERPUSTAKAAN</small><b>KASTARA</b></div>
+      </div>
+
+      <nav>
+        <a href="#katalog">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.4 5.3 8.2 4.8 5.5 4.8 4.1 4.8 3 5 2 5.4v13.4c1-.4 2.1-.6 3.5-.6 2.7 0 4.9.5 6.5 1.7V6.5zm1 0v13.4c1.6-1.2 3.8-1.7 6.5-1.7 1.4 0 2.5.2 3.5.6V5.4c-1-.4-2.1-.6-3.5-.6-2.7 0-4.9.5-6.5 1.7z"/></svg>
+          Katalog
+        </a>
+
+        <a href="#pinjaman">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>
+          Pinjaman Saya
+        </a>
+
+        <a href="#denda">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v2H2V6a1 1 0 0 1 1-1zM2 10h20v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>
+          Denda
+        </a>
+
+        <a href="#riwayat">
+          <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.5l3.5 2"/></svg>
+          Riwayat
+        </a>
+
+        <a href="#belanja">
+          <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.76L20 8H6"/></svg>
+          Belanja
+          <b class="nav-count" id="navCount" hidden>0</b>
+        </a>
+
+        <a href="#chat">
+          <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.8"><path d="M4.05 19.15L9.3 15.4H16.5a2.3 2.3 0 0 0 2.3-2.3V5.95a2.3 2.3 0 0 0-2.3-2.3H3.85a2.3 2.3 0 0 0-2.3 2.3V13.1a2.3 2.3 0 0 0 2.3 2.3H4.05z"/><path d="M20.6 4.1a2 2 0 0 1 2 2v9.6a2 2 0 0 1-2 2h-.8v3.6l-5-3.6H9.8"/><circle cx="6.2" cy="8.9" r="1.05" style="fill:currentColor;stroke:none"/><circle cx="10.2" cy="8.9" r="1.05" style="fill:currentColor;stroke:none"/><circle cx="14.25" cy="8.9" r="1.05" style="fill:currentColor;stroke:none"/></svg>
+          Chat Admin
+          <b class="nav-count" id="navChat" hidden>0</b>
+        </a>
+      </nav>
+
+      <a class="logout" href="#login">
+        <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/><path d="M15 8l4 4-4 4M19 12H9"/></svg>
+        Keluar
+      </a>
+    </aside>
+
+    <div class="main">
+      <div class="top">
+        <div class="top-l">
+          <button class="burger" id="burger" type="button" aria-label="Buka atau tutup menu samping" aria-expanded="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <span class="welcome">Selamat Datang di Perpustakaan KASTARA</span>
+          <span class="welcome-b">Selamat Berbelanja Buku di Perpustakaan KASTARA</span>
+        </div>
+        <div class="me">
+          <!-- Tombol mode gelap / terang -->
+          <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="Ganti ke mode gelap" title="Ganti ke mode gelap">
+            <!-- Bulan: tampil saat mode terang -->
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <!-- Matahari: tampil saat mode gelap -->
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+
+          <!-- Keranjang (terhubung dengan Orderan saya di Belanja) -->
+          <div class="cartnav">
+            <button class="icon-btn" id="cartBtn" type="button" aria-label="Keranjang" title="Keranjang" aria-expanded="false" aria-controls="cartPanel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h8.8a1 1 0 0 0 1-.76L20 8H6"/></svg>
+              <b class="badge" id="cartBadge" hidden>0</b>
+            </button>
+            <div class="notif-panel cart-panel" id="cartPanel" hidden>
+              <div class="np-head">Keranjang</div>
+              <div class="np-empty" id="cpEmpty">Keranjang masih kosong. Klik ikon keranjang pada buku di Belanja.</div>
+              <div class="cp-list" id="cpList"></div>
+              <div class="cp-foot" id="cpFoot" hidden>
+                <div class="cp-total"><span>Total</span><b id="cpTotal">Rp 0</b></div>
+                <button class="btn" id="cpGo" type="button">Pindahkan ke orderan saya</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lonceng notifikasi -->
+          <div class="notif">
+            <button class="icon-btn" id="bell" type="button" aria-label="Notifikasi" aria-expanded="false" aria-controls="notifPanel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <b class="badge" hidden>0</b>
+            </button>
+            <div class="notif-panel" id="notifPanel" hidden>
+              <div class="np-head"><span>Notifikasi</span></div>
+              <div class="np-empty" id="npEmpty">Belum ada notifikasi.</div>
+              <div class="np-list" id="npList"></div>
+              <div class="np-foot"><button type="button" class="np-clear" id="npClear" hidden>Hapus semua</button></div>
+            </div>
+          </div>
+
+          <!-- Ikon user -->
+          <div class="acct">
+            <button class="acct-btn" id="acctBtn" type="button" aria-label="Menu akun" aria-expanded="false" aria-controls="acctPanel">
+              <i class="icon-btn user-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></i>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="acct-panel" id="acctPanel" hidden>
+              <div class="ap-head">
+                <div class="ap-av"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></div>
+                <div class="ap-id">
+                  <b id="apNama">Mahasiswa</b>
+                  <small id="apPeran">Mahasiswa perpustakaan</small>
+                </div>
+              </div>
+              <a class="ap-item ap-logout" href="#login">
+                <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg>
+                Keluar
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========== Katalog ========== -->
+      <div class="content">
+        <section class="view" id="katalog">
+          <h2>Katalog</h2>
+          <div class="chips">
+
+            <div class="search">
+              <label class="sr" for="cari">Cari katalog</label>
+              <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="cari" type="search" placeholder="Cari judul atau penulis…" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="table">
+            <div class="row th">
+              <span>JUDUL</span><span>PENULIS</span><span>FORMAT</span><span>KETERSEDIAAN</span><span>AKSI</span>
+            </div>
+
+            <!-- 1 -->
+            <div class="row cat k-buku" data-rating="4.8">
+              <div class="t"><img class="cover" src="think.jpg" alt="Sampul Don’t Make Me Think"><span><b>Don’t Make Me Think</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Steve Krug</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b1">
+                <label class="btn off" for="b1">Pinjam</label>
+                <label class="btn out on" for="b1">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 2 -->
+            <div class="row cat k-buku" data-rating="4.6">
+              <div class="t"><img class="cover" src="react.jpg" alt="Sampul The Road to React"><span><b>The Road to React</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Robin Wieruch</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b2">
+                <label class="btn off" for="b2">Pinjam</label>
+                <label class="btn out on" for="b2">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 3 -->
+            <div class="row cat k-buku" data-rating="4.5">
+              <div class="t"><img class="cover" src="sprint.jpg" alt="Sampul Sprint"><span><b>Sprint</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Jake Knapp</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b3">
+                <label class="btn off" for="b3">Pinjam</label>
+                <label class="btn out on" for="b3">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 4 -->
+            <div class="row cat k-buku" data-rating="4.9">
+              <div class="t"><img class="cover" src="potter.jpg" alt="Sampul Harry Potter and the Philosopher’s Stone"><span><b>Harry Potter and the Philosopher’s Stone</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>J.K. Rowling</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b4">
+                <label class="btn off" for="b4">Pinjam</label>
+                <label class="btn out on" for="b4">Kembalikan</label>
+              </div>
+            </div>
+            
+            <!-- 5 -->
+            <div class="row cat k-buku" data-rating="4.4">
+              <div class="t"><img class="cover" src="richdad.jpg" alt="Sampul Rich Dad Poor Dad"><span><b>Rich Dad Poor Dad</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Robert T. Kiyosaki</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b5">
+                <label class="btn off" for="b5">Pinjam</label>
+                <label class="btn out on" for="b5">Kembalikan</label>
+              </div>
+            </div>
+            
+            <!-- 6 -->
+            <div class="row cat k-buku" data-rating="4.7">
+              <div class="t"><img class="cover" src="scope.jpg" alt="Sampul Scope &amp; Closures"><span><b>Scope &amp; Closures</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Kyle Simpson</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b6">
+                <label class="btn off" for="b6">Pinjam</label>
+                <label class="btn out on" for="b6">Kembalikan</label>
+              </div>
+            </div>
+            
+            <!-- 7 -->
+            <div class="row cat k-buku" data-rating="4.3">
+              <div class="t"><img class="cover" src="analisis.jpg" alt="Sampul Langkah Mudah Belajar Analisi Data"><span><b>Langkah Mudah Belajar Analisi Data</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Randi Adrika Putra</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b7">
+                <label class="btn off" for="b7">Pinjam</label>
+                <label class="btn out on" for="b7">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 8 -->
+            <div class="row cat k-buku" data-rating="4.2">
+              <div class="t"><img class="cover" src="hacking.jpg" alt="Sampul Teknik Hacking Untuk Pemula"><span><b>Teknik Hacking Untuk Pemula</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Randi Adrika Putra</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b8">
+                <label class="btn off" for="b8">Pinjam</label>
+                <label class="btn out on" for="b8">Kembalikan</label>
+              </div>
+            </div>
+            
+            <!-- 9 -->
+            <div class="row cat k-buku" data-rating="4.6">
+              <div class="t"><img class="cover" src="mahir.jpg" alt="Sampul Langsung Mahir Python"><span><b>Langsung Mahir Python</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Aris Defiana, S.Kom</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b9">
+                <label class="btn off" for="b9">Pinjam</label>
+                <label class="btn out on" for="b9">Kembalikan</label>
+              </div>
+            </div>
+            
+            <!-- 10 -->
+            <div class="row cat k-buku" data-rating="4.5">
+              <div class="t"><img class="cover" src="ml.jpg" alt="Sampul Langkah Mudah Belajar Machine Learning"><span><b>Langkah Mudah Belajar Machine Learning</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Randi Adrika Putra</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b10">
+                <label class="btn off" for="b10">Pinjam</label>
+                <label class="btn out on" for="b10">Kembalikan</label>
+              </div>
+            </div>
+            
+            <!-- 11 -->
+            <div class="row cat k-buku" data-rating="4.1">
+              <div class="t"><img class="cover" src="sakti.jpg" alt="Sampul Buku Pemrograman Python"><span><b>Pemrograman Python</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Adam Saputra, S.Si</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b11">
+                <label class="btn off" for="b11">Pinjam</label>
+                <label class="btn out on" for="b11">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 12 -->
+            <div class="row cat k-buku" data-rating="4.4">
+              <div class="t"><img class="cover" src="streamlit.jpg" alt="Sampul Langkah Mudah Belajar Membuat Aplikasi Data"><span><b>Langkah Mudah Belajar Membuat Aplikasi Data</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Randi Adrika Putra</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b12">
+                <label class="btn off" for="b12">Pinjam</label>
+                <label class="btn out on" for="b12">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 13 -->
+            <div class="row cat k-buku" data-rating="4.4">
+              <div class="t"><img class="cover" src="html.jpg" alt="Sampul Belajar Pemrograman Web untuk Pemula"><span><b>Belajar Pemrograman Web untuk Pemula</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Kristianto Haryodi</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b13">
+                <label class="btn off" for="b13">Pinjam</label>
+                <label class="btn out on" for="b13">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 14 -->
+            <div class="row cat k-buku" data-rating="4.3">
+              <div class="t"><img class="cover" src="shopping.jpg" alt="Sampul Langkah Mudah Pemrograman Web dengan PHP untuk Pemula"><span><b>Langkah Mudah Pemrograman Web dengan PHP untuk Pemula</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Adam Saputra, S.Si</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b14">
+                <label class="btn off" for="b14">Pinjam</label>
+                <label class="btn out on" for="b14">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 15 -->
+            <div class="row cat k-buku" data-rating="4.7">
+              <div class="t"><img class="cover" src="novel.jpg" alt="Sampul Cantik Itu Luka"><span><b>Cantik Itu Luka</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Eka Kurniawan</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b15">
+                <label class="btn off" for="b15">Pinjam</label>
+                <label class="btn out on" for="b15">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 17 -->
+            <div class="row cat k-buku" data-rating="4.6">
+              <div class="t"><img class="cover" src="rinjani.jpg" alt="Sampul Rinjani"><span><b>Rinjani</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Nabila N. Harris</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b17">
+                <label class="btn off" for="b17">Pinjam</label>
+                <label class="btn out on" for="b17">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 18 -->
+            <div class="row cat k-buku" data-rating="4.4">
+              <div class="t"><img class="cover" src="tujuh.jpg" alt="Sampul 7ujuh"><span><b>7ujuh</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Abdul Rasyid B Damanik</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b18">
+                <label class="btn off" for="b18">Pinjam</label>
+                <label class="btn out on" for="b18">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 19 -->
+            <div class="row cat k-buku" data-rating="4.7">
+              <div class="t"><img class="cover" src="dilan.jpg" alt="Sampul Dilan: Dia adalah Dilanku Tahun 1991"><span><b>Dilan: Dia adalah Dilanku Tahun 1991</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Pidi Baiq</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b19">
+                <label class="btn off" for="b19">Pinjam</label>
+                <label class="btn out on" for="b19">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 20 -->
+            <div class="row cat k-buku" data-rating="4.5">
+              <div class="t"><img class="cover" src="sumur.jpg" alt="Sampul Sumur"><span><b>Sumur</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Eka Kurniawan</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b20">
+                <label class="btn off" for="b20">Pinjam</label>
+                <label class="btn out on" for="b20">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 21 -->
+            <div class="row cat k-buku" data-rating="4.3">
+              <div class="t"><img class="cover" src="pemikiran.jpg" alt="Sampul Studi Pemikiran Islam: Aktualisasi dan Kontroversi"><span><b>Studi Pemikiran Islam</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Juyanti &amp; Yudo Zulkarnain</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b21">
+                <label class="btn off" for="b21">Pinjam</label>
+                <label class="btn out on" for="b21">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 22 -->
+            <div class="row cat k-buku" data-rating="4.4">
+              <div class="t"><img class="cover" src="studi.jpg" alt="Sampul Studi Islam Kaaffah: Studi Islam Komprehensif-Integratif"><span><b>Studi Islam Kaaffah</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Wawan Hermawan, dkk.</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b22">
+                <label class="btn off" for="b22">Pinjam</label>
+                <label class="btn out on" for="b22">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 23 -->
+            <div class="row cat k-buku" data-rating="4.8">
+              <div class="t"><img class="cover" src="iqro.jpg" alt="Sampul Buku Iqro’: Cara Cepat Belajar Membaca Al-Qur’an"><span><b>Buku Iqro’</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>KH. As’ad Humam</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b23">
+                <label class="btn off" for="b23">Pinjam</label>
+                <label class="btn out on" for="b23">Kembalikan</label>
+              </div>
+            </div>
+
+            <!-- 24 -->
+            <div class="row cat k-buku" data-rating="4.7">
+              <div class="t"><img class="cover" src="data:image/jpeg;base64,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" alt="Sampul Juz ’Amma Terjemah"><span><b>Juz ’Amma Terjemah</b></span></div>
+              <div class="au"><span class="av-p"><svg><use href="#i-user"/></svg></span>Tim Penyusun</div>
+              <div class="fm"><span class="fi fi-buku" title="Buku"><svg><use href="#i-buku"/></svg><span class="sr">Buku</span></span></div>
+              <div class="st"><span class="pill p-ok off">Tersedia</span><span class="pill p-info on">Anda pinjam</span></div>
+              <div class="act">
+                <input class="sr chk chk-l" type="checkbox" id="b24">
+                <label class="btn off" for="b24">Pinjam</label>
+                <label class="btn out on" for="b24">Kembalikan</label>
+              </div>
+            </div>
+
+            <div class="foot">Menampilkan 24 koleksi</div>
+          </div>
+        </section>
+
+        <!-- ========== Pinjaman Saya ========== -->
+        <section class="view" id="pinjaman">
+          <h2>Pinjaman Saya</h2>
+          <div class="table">
+            <div class="empty none-l">Belum ada buku yang Anda pinjam. Buka Katalog lalu pilih Pinjam.</div>
+            <div class="mine mine-1"><div class="t"><img class="cover" src="think.jpg" alt="Sampul Don’t Make Me Think"><span><b>Don’t Make Me Think</b><small>Steve Krug</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b1">Kembalikan</label></div>
+            <div class="mine mine-2"><div class="t"><img class="cover" src="react.jpg" alt="Sampul The Road to React"><span><b>The Road to React</b><small>Robin Wieruch</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b2">Kembalikan</label></div>
+            <div class="mine mine-3"><div class="t"><img class="cover" src="sprint.jpg" alt="Sampul Sprint"><span><b>Sprint</b><small>Jake Knapp</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b3">Kembalikan</label></div>
+            <div class="mine mine-4"><div class="t"><img class="cover" src="potter.jpg" alt="Sampul Harry Potter and the Philosopher’s Stone"><span><b>Harry Potter and the Philosopher’s Stone</b><small>J.K. Rowling</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b4">Kembalikan</label></div>
+            <div class="mine mine-5"><div class="t"><img class="cover" src="richdad.jpg" alt="Sampul Rich Dad Poor Dad"><span><b>Rich Dad Poor Dad</b><small>Robert T. Kiyosaki</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b5">Kembalikan</label></div>
+            <div class="mine mine-6"><div class="t"><img class="cover" src="scope.jpg" alt="Sampul Scope &amp; Closures"><span><b>Scope &amp; Closures</b><small>Kyle Simpson</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b6">Kembalikan</label></div>
+            <div class="mine mine-7"><div class="t"><img class="cover" src="analisis.jpg" alt="Sampul Langkah Mudah Belajar Analisi Data"><span><b>Langkah Mudah Belajar Analisi Data</b><small>Randi Adrika Putra</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b7">Kembalikan</label></div>
+            <div class="mine mine-8"><div class="t"><img class="cover" src="hacking.jpg" alt="Sampul Teknik Hacking Untuk Pemula"><span><b>Teknik Hacking Untuk Pemula</b><small>Randi Adrika Putra</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b8">Kembalikan</label></div>
+            <div class="mine mine-9"><div class="t"><img class="cover" src="mahir.jpg" alt="Sampul Langsung Mahir Python"><span><b>Langsung Mahir Python</b><small>Aris Defiana, S.Kom</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b9">Kembalikan</label></div>
+            <div class="mine mine-10"><div class="t"><img class="cover" src="ml.jpg" alt="Sampul Langkah Mudah Belajar Machine Learning"><span><b>Langkah Mudah Belajar Machine Learning</b><small>Randi Adrika Putra</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b10">Kembalikan</label></div>
+            <div class="mine mine-11"><div class="t"><img class="cover" src="sakti.jpg" alt="Sampul Buku Pemrograman Python"><span><b>Pemrograman Python</b><small>Adam Saputra, S.Si</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b11">Kembalikan</label></div>
+            <div class="mine mine-12"><div class="t"><img class="cover" src="streamlit.jpg" alt="Sampul Langkah Mudah Belajar Membuat Aplikasi Data"><span><b>Langkah Mudah Belajar Membuat Aplikasi Data</b><small>Randi Adrika Putra</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b12">Kembalikan</label></div>
+            <div class="mine mine-13"><div class="t"><img class="cover" src="html.jpg" alt="Sampul Belajar Pemrograman Web untuk Pemula"><span><b>Belajar Pemrograman Web untuk Pemula</b><small>Kristianto Haryodi</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b13">Kembalikan</label></div>
+            <div class="mine mine-14"><div class="t"><img class="cover" src="shopping.jpg" alt="Sampul Langkah Mudah Pemrograman Web dengan PHP untuk Pemula"><span><b>Langkah Mudah Pemrograman Web dengan PHP untuk Pemula</b><small>Adam Saputra, S.Si</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b14">Kembalikan</label></div>
+            <div class="mine mine-15"><div class="t"><img class="cover" src="novel.jpg" alt="Sampul Cantik Itu Luka"><span><b>Cantik Itu Luka</b><small>Eka Kurniawan</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b15">Kembalikan</label></div>
+            <div class="mine mine-17"><div class="t"><img class="cover" src="rinjani.jpg" alt="Sampul Rinjani"><span><b>Rinjani</b><small>Nabila N. Harris</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b17">Kembalikan</label></div>
+            <div class="mine mine-18"><div class="t"><img class="cover" src="tujuh.jpg" alt="Sampul 7ujuh"><span><b>7ujuh</b><small>Abdul Rasyid B Damanik</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b18">Kembalikan</label></div>
+            <div class="mine mine-19"><div class="t"><img class="cover" src="dilan.jpg" alt="Sampul Dilan: Dia adalah Dilanku Tahun 1991"><span><b>Dilan: Dia adalah Dilanku Tahun 1991</b><small>Pidi Baiq</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b19">Kembalikan</label></div>
+            <div class="mine mine-20"><div class="t"><img class="cover" src="sumur.jpg" alt="Sampul Sumur"><span><b>Sumur</b><small>Eka Kurniawan</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b20">Kembalikan</label></div>
+            <div class="mine mine-21"><div class="t"><img class="cover" src="pemikiran.jpg" alt="Sampul Studi Pemikiran Islam: Aktualisasi dan Kontroversi"><span><b>Studi Pemikiran Islam</b><small>Juyanti &amp; Yudo Zulkarnain</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b21">Kembalikan</label></div>
+            <div class="mine mine-22"><div class="t"><img class="cover" src="studi.jpg" alt="Sampul Studi Islam Kaaffah: Studi Islam Komprehensif-Integratif"><span><b>Studi Islam Kaaffah</b><small>Wawan Hermawan, dkk.</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b22">Kembalikan</label></div>
+            <div class="mine mine-23"><div class="t"><img class="cover" src="iqro.jpg" alt="Sampul Buku Iqro’: Cara Cepat Belajar Membaca Al-Qur’an"><span><b>Buku Iqro’</b><small>KH. As’ad Humam</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b23">Kembalikan</label></div>
+            <div class="mine mine-24"><div class="t"><img class="cover" src="data:image/jpeg;base64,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" alt="Sampul Juz ’Amma Terjemah"><span><b>Juz ’Amma Terjemah</b><small>Tim Penyusun</small></span></div><span class="pill p-info">Anda pinjam</span><label class="btn out" for="b24">Kembalikan</label></div>
+          </div>
+        </section>
+
+        <!-- ========== Denda ========== -->
+        <section class="view" id="denda">
+          <h2>Denda</h2>
+          <div class="table">
+            <div class="empty" id="dendaEmpty">Tidak ada denda. Kembalikan buku sebelum jatuh tempo agar tetap bebas denda.</div>
+            <div id="dendaList"></div>
+            <div class="denda-total" id="dendaTotal" hidden>
+              <span>Total denda belum dibayar</span>
+              <b id="dendaTotalNum">Rp 0</b>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== Riwayat ========== -->
+        <section class="view" id="riwayat">
+          <h2>Riwayat</h2>
+          <div class="table">
+            <div class="empty" id="histEmpty">Belum ada riwayat peminjaman atau pembelian.</div>
+            <div id="histList"></div>
+          </div>
+        </section>
+
+        <!-- ========== Belanja ========== -->
+        <section class="view" id="chat">
+          <h2>Chat dengan Admin</h2>
+          <div class="chat">
+            <div class="chat-head">
+              <span class="chat-av" aria-hidden="true">A</span>
+              <div class="chat-who"><b>Admin Perpustakaan</b><small id="chatStatus">Offline</small></div>
+              <div class="chat-tools">
+                <button type="button" id="btnTelp" aria-label="Telepon" title="Telepon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+                <button type="button" id="btnVideo" aria-label="Video call" title="Video call"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg></button>
+              </div>
+              <div class="chat-more">
+                <button type="button" id="btnChatMenu" aria-label="Menu lainnya" title="Lainnya" aria-haspopup="menu" aria-expanded="false" aria-controls="chatMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+                <div class="chat-menu" id="chatMenu" role="menu" hidden>
+                  <button type="button" role="menuitem" data-aksi="cari"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Cari chat</button>
+                  <button type="button" role="menuitem" data-aksi="blokir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span id="lblBlokir">Blokir</span></button>
+                  <button type="button" role="menuitem" data-aksi="hapus" class="cm-bad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Hapus percakapan</button>
+                </div>
+              </div>
+            </div>
+            <div class="chat-cari" id="chatCari" hidden>
+              <label class="sr" for="chatCariIn">Cari di percakapan</label>
+              <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="chatCariIn" type="search" placeholder="Cari pesan…" autocomplete="off">
+              <span class="cc-n" id="chatCariN" aria-live="polite"></span>
+              <button type="button" id="chatCariAtas" aria-label="Hasil sebelumnya (lebih lama)" title="Sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+              <button type="button" id="chatCariBawah" aria-label="Hasil berikutnya (lebih baru)" title="Berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <button type="button" id="chatCariTutup" aria-label="Tutup pencarian" title="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="chat-pin" id="chatPin" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>
+              <button type="button" class="cp-teks" id="chatPinTeks" title="Lihat pesan tersemat"><small>Pesan tersemat</small><span id="chatPinIsi"></span></button>
+              <button type="button" class="cp-x" id="chatPinLepas" aria-label="Lepas sematan" title="Lepas sematan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="chat-log" id="chatLog" aria-live="polite"></div>
+            <div class="chat-balas" id="chatBalas" hidden>
+              <div class="cb-isi"><b id="chatBalasNama"></b><span id="chatBalasTeks"></span></div>
+              <button type="button" class="cp-x" id="chatBalasTutup" aria-label="Batal membalas" title="Batal membalas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="chat-kabar" id="chatKabar" role="status" hidden></div>
+            <div class="chat-blok" id="chatBlok" hidden>
+              <span id="chatBlokTeks"></span>
+              <button type="button" class="btn out" id="chatBlokBuka" hidden>Buka blokir</button>
+            </div>
+            <form class="chat-form" id="chatForm">
+              <label class="sr" for="chatIn">Tulis pesan untuk admin</label>
+              <div class="chat-prev" id="chatPrev" hidden><img id="chatPrevImg" alt="Pratinjau foto"><button class="chat-prev-x" type="button" id="chatPrevHapus" aria-label="Hapus foto" title="Hapus foto">&times;</button></div>
+              <div class="chat-box">
+                <button class="chat-ic-btn" type="button" id="chatEmoji" aria-label="Emoji" aria-expanded="false" title="Emoji"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button>
+                <textarea id="chatIn" rows="1" maxlength="500" placeholder="Ketik pesan…" autocomplete="off"></textarea>
+                <button class="chat-ic-btn" type="button" id="chatFoto" aria-label="Lampirkan" aria-haspopup="true" aria-expanded="false" title="Lampirkan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+                <button class="chat-ic-btn" type="button" id="chatKamera" aria-label="Kamera" title="Kamera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
+                <input type="file" id="chatFile" accept="image/*" hidden>
+                <div class="attach-menu" id="attachMenu" hidden><button type="button" class="am-b am-dok" data-jenis="dokumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span>Dokumen</span></button><button type="button" class="am-b am-foto" data-jenis="foto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Foto</span></button><button type="button" class="am-b am-vid" data-jenis="video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>Video</span></button></div>
+              </div>
+              <div class="chat-rec" id="chatRec" hidden><button class="chat-rec-batal" type="button" id="chatRecBatal" aria-label="Batalkan rekaman" title="Batalkan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z"/></svg></button><span class="chat-rec-dot" aria-hidden="true"></span><span class="chat-rec-t" id="chatRecT" role="timer">0:00</span><span class="chat-rec-hint">Merekam&hellip;</span></div>
+              <button class="chat-kirim" id="chatKirim" type="submit" aria-label="Kirim pesan" title="Kirim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg></button>
+              <button class="chat-kirim chat-mic" type="button" id="chatMic" aria-label="Rekam pesan suara" title="Rekam pesan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></button>
+            </form>
+          </div>
+        </section>
+
+        <section class="view" id="belanja">
+          <h2>Belanja</h2>
+          <div class="shop">
+            <div class="shop-main">
+              <div class="shop-tools">
+                <div class="search">
+                  <label class="sr" for="cariBelanja">Cari buku di Belanja</label>
+                  <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+                  <input id="cariBelanja" type="search" placeholder="Cari judul atau penulis…" autocomplete="off">
+                </div>
+              </div>
+              <div class="shop-grid" id="shopGrid"></div>
+              <div class="empty" id="shopEmpty" hidden>Tidak ada buku yang cocok dengan pencarian Anda.</div>
+              <div class="pager" id="shopPager" role="navigation" aria-label="Halaman belanja" hidden></div>
+              <div class="foot" id="shopFoot"></div>
+            </div>
+
+            <div class="cart" aria-labelledby="cartTitle">
+              <div class="cart-h">
+                <b id="cartTitle">Orderan saya</b>
+                <span id="cartCount">0 item</span>
+              </div>
+              <div class="empty cart-empty" id="cartEmpty">Orderan saya masih kosong. Pilih buku, lalu klik Tambah ke order.</div>
+              <div id="cartList"></div>
+              <div class="cart-diskon" id="cartDiskon" hidden>
+                <div><span>Subtotal</span><span id="cartSubtotal">Rp 0</span></div>
+                <div class="hemat"><span id="cartDiskonLabel">Diskon (70%)</span><span id="cartDiskonNum">Rp 0</span></div>
+                <div><span id="cartPajakLabel">Pajak (0%)</span><span id="cartPajakNum">Rp 0</span></div>
+              </div>
+              <div class="cart-total">
+                <span>Total</span>
+                <b id="cartTotal">Rp 0</b>
+              </div>
+              <fieldset class="pay-opt" id="payOpt" hidden>
+                <legend>Metode pembayaran</legend>
+                <div class="pay-row">
+                  <label class="pay-choice"><input type="radio" name="bayar" value="Cash" checked><span>Cash</span></label>
+                  <label class="pay-choice"><input type="radio" name="bayar" value="QRIS"><span>QRIS</span></label>
+                  <label class="pay-choice"><input type="radio" name="bayar" value="Virtual Account"><span>Virtual Account</span></label>
+                </div>
+              </fieldset>
+              <div class="cart-act">
+                <button class="btn" id="btnCheckout" type="button" disabled>Checkout</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+  <!-- Pembayaran QRIS / Virtual Account (muncul setelah Checkout) -->
+  <div class="bill-wrap" id="payModal" hidden>
+    <div class="bill pay" role="dialog" aria-modal="true" aria-labelledby="payTitle">
+      <div class="pay-head">
+        <b id="payTitle"></b>
+        <small id="paySub"></small>
+      </div>
+      <div class="pay-total"><span>Total bayar</span><b id="payTotal"></b></div>
+      <div class="pay-body" id="payBody"></div>
+      <div class="bill-act">
+        <button class="btn" id="btnSudahBayar" type="button">Saya sudah bayar</button>
+        <button class="btn out" id="btnBatalBayar" type="button">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bill pembelian (muncul setelah Checkout) -->
+  <div class="bill-wrap" id="billModal" hidden>
+    <div class="bill" role="dialog" aria-modal="true" aria-labelledby="billTitle">
+      <div class="bill-head">
+        <img class="bill-logo" src="cfc103a72780474bcb6346d962f82425.jpg" alt="">
+        <div>
+          <b id="billTitle">Pembelian</b>
+          <small>Perpustakaan KASTARA</small>
+        </div>
+      </div>
+
+      <div class="bill-body">
+        <dl class="bill-meta">
+          <div><dt>No. pesanan</dt><dd id="billNo"></dd></div>
+          <div><dt>Tanggal</dt><dd id="billTgl"></dd></div>
+          <div><dt>Pembeli</dt><dd id="billNama"></dd></div>
+          <div><dt>Pembayaran</dt><dd id="billBayar"></dd></div>
+        </dl>
+
+        <table class="bill-tbl">
+          <thead>
+            <tr><th>Buku</th><th class="num">Jml</th><th class="num">Harga</th><th class="num">Subtotal</th></tr>
+          </thead>
+          <tbody id="billItems"></tbody>
+        </table>
+        <div class="bill-stamp" aria-label="Lunas">LUNAS</div>
+      </div>
+
+      <div class="bill-diskon" id="billDiskon" hidden>
+        <div><span>Subtotal</span><span id="billSubtotal"></span></div>
+        <div class="hemat"><span id="billDiskonLabel">Diskon (70%)</span><span id="billDiskonNum"></span></div>
+        <div><span id="billPajakLabel">Pajak (0%)</span><span id="billPajakNum"></span></div>
+      </div>
+      <div class="bill-total"><span>Total</span><b id="billTotal"></b></div>
+      <div class="bill-qr" id="billQr"></div>
+      <p class="bill-foot">Terima kasih telah berbelanja.</p>
+
+      <div class="bill-act no-print">
+        <button class="btn" id="btnCetak" type="button">Cetak</button>
+        <button class="btn out" id="btnTutupBill" type="button">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pop-up notifikasi -->
+  <!-- Telepon & video call -->
+  <div class="call" id="callBox" role="dialog" aria-modal="true" aria-labelledby="callNama" hidden>
+    <div class="call-card">
+      <video class="call-remote" id="callRemote" autoplay playsinline></video>
+      <div class="call-info">
+        <div class="call-av" id="callAv">A</div>
+        <b id="callNama">Admin</b>
+        <span id="callStatus">Memanggil&hellip;</span>
+        <small id="callNote"></small>
+      </div>
+      <video class="call-local" id="callLocal" autoplay playsinline muted hidden></video>
+      <div class="call-act">
+        <button class="call-b" type="button" id="callMute" aria-label="Matikan atau nyalakan mikrofon" title="Mikrofon" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="call-b" type="button" id="callCam" aria-label="Matikan atau nyalakan kamera" title="Kamera" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg></button>
+        <button class="call-b call-end" type="button" id="callEnd" aria-label="Akhiri panggilan" title="Akhiri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+        <button class="call-b call-no" type="button" id="callReject" aria-label="Tolak panggilan" title="Tolak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+        <button class="call-b call-ok" type="button" id="callAccept" aria-label="Terima panggilan" title="Terima" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu opsi per pesan (balas, salin, sematkan, bintang, hapus) -->
+  <div class="chat-menu msg-menu" id="msgMenu" role="menu" hidden></div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Ulasan: muncul otomatis setelah buku dikembalikan -->
+  <div class="bill-wrap" id="ulasanModal" hidden>
+    <div class="bill ulm" role="dialog" aria-modal="true" aria-labelledby="ulmTitle">
+      <b class="ulm-title" id="ulmTitle">Beri ulasan</b>
+      <small class="ulm-sub">Terima kasih sudah mengembalikan buku. Bagaimana pendapat Anda tentang buku ini?</small>
+      <div class="ulm-buku">
+        <img class="cover" id="ulmCover" src="" alt="">
+        <span><b id="ulmJudul"></b><small id="ulmPenulis"></small></span>
+      </div>
+      <div class="ul-stars" id="ulmStars" role="group" aria-label="Rating buku"></div>
+      <textarea class="ul-teks" id="ulmTeks" rows="3" maxlength="200" placeholder="Tulis ulasan (opsional)&hellip;" aria-label="Isi ulasan"></textarea>
+      <div class="bill-act">
+        <button class="btn" id="ulmKirim" type="button" disabled>Kirim ulasan</button>
+        <button class="btn out" id="ulmNanti" type="button">Nanti saja</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261131"></script>
+</body>
+</html>

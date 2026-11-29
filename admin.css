@@ -1,0 +1,1477 @@
+/* ===== Halaman admin (tambahan untuk style.css) ===== */
+
+/* Halaman admin tidak punya login di dalamnya, jadi aplikasi selalu tampil */
+.admin .app {
+  display: grid;
+}
+
+/* Menu aktif */
+.app:has(#dashboard:target) a[href="#dashboard"],
+.app:has(#permintaan:target) a[href="#permintaan"],
+.app:has(#koleksi:target) a[href="#koleksi"],
+.app:has(#kelola-pinjaman:target) a[href="#kelola-pinjaman"],
+.app:has(#peminjaman:target) a[href="#peminjaman"],
+.app:has(#kelola-denda:target) a[href="#kelola-denda"],
+.app:has(#transaksi:target) a[href="#transaksi"],
+.app:has(#komentar:target) a[href="#komentar"],
+.app:has(#ulasan:target) a[href="#ulasan"],
+.app:has(#pengumuman:target) a[href="#pengumuman"] {
+  background: rgba(255, 255, 255, 0.18);
+  font-weight: 600;
+}
+
+.hint {
+  margin: 10px 2px 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.tbl-h .link {
+  color: var(--blue);
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.tbl-h {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--head);
+  font-size: 0.92rem;
+}
+
+/* ===== Kartu ringkasan ===== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.stat-l {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.stat-n {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat small {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.s-bad { color: var(--bad); }
+.s-ok { color: var(--ok); }
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+@media (max-width: 1000px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Baris daftar umum (aktivitas, buku terlaris, transaksi) */
+.li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.li .t {
+  flex: 1;
+}
+
+.li small,
+.arow small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.li-r {
+  text-align: right;
+  font-size: 0.82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.li-r b {
+  display: block;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+
+.rank {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--info-bg);
+  color: var(--info);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* ===== Tabel admin ===== */
+.arow {
+  display: grid;
+  grid-template-columns: 2.6fr 1fr 1fr 0.8fr 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 18px;
+  border-top: 1px solid var(--line);
+}
+
+.arow-loan {
+  grid-template-columns: 2.6fr 1.2fr 1.2fr 1fr;
+}
+
+.arow-req {
+  grid-template-columns: 2.6fr 1.1fr 1fr 1.5fr;
+}
+
+.a-act {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.arow.th {
+  background: var(--head);
+  border-top: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  padding: 10px 18px;
+}
+
+.arow .num {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.arow .btn {
+  min-width: 0;
+}
+
+.cd {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+  .arow,
+  .arow-loan,
+  .arow-req {
+    grid-template-columns: 1fr auto;
+  }
+
+  .arow.th {
+    display: none;
+  }
+
+  .arow > :not(.t):not(.a-act) {
+    grid-column: 1;
+  }
+
+  .arow .a-act {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+}
+
+/* ===== Filter transaksi ===== */
+.seg {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: var(--surface);
+  padding: 3px;
+  margin-right: auto;
+}
+
+.seg-b {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seg-b.cur {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .seg-b.cur {
+  background: #2f6fe4;
+}
+
+.btn.out.btn-bad {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.btn.btn-ok {
+  background: var(--ok);
+  border-color: var(--ok);
+}
+
+:root[data-theme="dark"] .btn.btn-ok {
+  background: #1f8a54;
+  border-color: #1f8a54;
+}
+
+/* ===== Pengumuman ===== */
+.ann-form {
+  display: grid;
+  gap: 8px;
+  padding: 18px;
+}
+
+.ann-form > label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ann-form textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.ann-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+#pengumuman .table + .hint {
+  margin-bottom: 20px;
+}
+
+/* ===== Dialog ubah harga ===== */
+.adm-dialog {
+  display: grid;
+  gap: 6px;
+  width: min(380px, 100%);
+}
+
+.adm-dialog > b {
+  font-size: 1.05rem;
+}
+
+.adm-dialog small {
+  color: #5b6780;
+  margin-bottom: 8px;
+}
+
+.adm-dialog label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #5b6780;
+}
+
+.adm-dialog input {
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #c9d3e6;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #1a2744;
+  font-size: 1rem;
+}
+
+.adm-dialog .bill-act {
+  margin-top: 10px;
+}
+
+@media (max-width: 560px) {
+  .li {
+    flex-wrap: wrap;
+    gap: 8px 14px;
+  }
+
+  .li .t {
+    flex: 1 1 100%;
+  }
+
+  .li .rank + .t {
+    flex: 1 1 0;
+  }
+
+  .li-r {
+    margin-left: auto;
+  }
+
+  .stat-n {
+    font-size: 1.3rem;
+  }
+}
+
+/* Pemberitahuan permintaan di Dashboard */
+.alert {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--warn);
+  border-radius: 10px;
+  background: var(--warn-bg);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.alert[hidden] {
+  display: none;
+}
+
+.alert b {
+  flex: none;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 8px;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  background: var(--warn);
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .alert b {
+  color: #1a1206;
+}
+
+.alert em {
+  margin-left: auto;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--warn);
+  white-space: nowrap;
+}
+
+.alert:hover em {
+  text-decoration: underline;
+}
+
+/* ===== Komentar anggota ===== */
+.kom-teks {
+  flex: 1.6;
+  min-width: 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.li.kom-baru {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+
+@media (max-width: 560px) {
+  .kom-teks {
+    flex: 1 1 100%;
+    order: 3;
+  }
+}
+
+/* ===== Stok buku (kolom Stok di Kelola Koleksi) ===== */
+.stok-ed {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.stok-ed button {
+  width: 28px;
+  height: 30px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stok-ed button:hover:not(:disabled) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.stok-ed button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.stok-in {
+  width: 54px;
+  height: 30px;
+  padding: 0 4px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.stok-in::-webkit-outer-spin-button,
+.stok-in::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
+}
+/* ===== Kelola Koleksi: kolom Stok, Harga jual, Terjual, Aksi rata tengah ===== */
+@media (min-width: 861px) {
+  #koleksi .arow > :nth-child(n + 2) {
+    text-align: center;
+  }
+
+  #koleksi .arow .stok-ed,
+  #koleksi .arow .a-act {
+    justify-content: center;
+  }
+}
+
+/* Kotak rating ulasan di Dashboard */
+.s-star { color: #f5a623; }
+/* Judul Kelola Koleksi tidak tertutup bar atas saat pindah halaman */
+#koleksi h2 {
+  scroll-margin-top: 80px;
+}
+/* ===== Ulasan mahasiswa ===== */
+.li.ul-baru {
+  box-shadow: inset 3px 0 0 var(--blue);
+}
+
+.ul-rate {
+  color: #f5a623;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.ul-rate .off {
+  color: var(--line);
+}
+
+.ul-tanpa {
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* Tombol hapus (Hapus log, Hapus semua, dll.) berwarna merah penuh */
+.btn.out.btn-bad {
+  background: #c62828;
+  border-color: #c62828;
+  color: #ffffff;
+}
+
+.btn.out.btn-bad:hover:not(:disabled) {
+  background: #b71c1c;
+  border-color: #b71c1c;
+}
+
+
+/* ===== Kartu ringkasan Dashboard: gradien hijau ===== */
+.stat {
+  gap: 6px;
+  padding: 20px 22px;
+  border: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #22c897 0%, #1c8050 100%);
+  box-shadow: 0 6px 16px rgba(28, 128, 80, 0.22);
+  color: #ffffff;
+}
+
+.stat-l {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.stat-n,
+.stat .s-bad,
+.stat .s-ok,
+.stat .s-star {
+  color: #ffffff;
+}
+
+.stat-n {
+  font-size: 1.9rem;
+}
+
+.stat small {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+@media (max-width: 560px) {
+  .stat-n {
+    font-size: 1.5rem;
+  }
+}
+
+/* Warna berbeda tiap kartu */
+.stats .stat:nth-child(1) {
+  background: linear-gradient(135deg, #4f8cff 0%, #1b4fd1 100%);
+  box-shadow: 0 6px 16px rgba(27, 79, 209, 0.25);
+}
+
+.stats .stat:nth-child(2) {
+  background: linear-gradient(135deg, #a06bff 0%, #6a35d6 100%);
+  box-shadow: 0 6px 16px rgba(106, 53, 214, 0.25);
+}
+
+.stats .stat:nth-child(3) {
+  background: linear-gradient(135deg, #ff7a85 0%, #d3364a 100%);
+  box-shadow: 0 6px 16px rgba(211, 54, 74, 0.25);
+}
+
+.stats .stat:nth-child(4) {
+  background: linear-gradient(135deg, #22c897 0%, #1c8050 100%);
+  box-shadow: 0 6px 16px rgba(28, 128, 80, 0.25);
+}
+
+.stats .stat:nth-child(5) {
+  background: linear-gradient(135deg, #19a9bd 0%, #0b5563 100%);
+  box-shadow: 0 6px 16px rgba(11, 85, 99, 0.28);
+}
+
+/* Bintang rating tetap kuning agar terlihat jelas */
+.stat .s-star {
+  color: #ffd54a;
+}
+/* ===== Animasi hapus log transaksi & ulasan: bergeser ke kanan lalu hilang ===== */
+#logList,
+#ulList {
+  overflow: hidden;
+}
+
+.li.li-pergi {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(110%);
+  transition: transform 0.55s ease-in-out, opacity 0.55s ease-in-out;
+  transition-delay: var(--d, 0s);
+}
+
+/* Hapus satu baris: setelah bergeser keluar, tinggi baris menutup */
+.li.li-satu {
+  overflow: hidden;
+  transition: transform 0.4s ease-in, opacity 0.4s ease-in,
+    max-height 0.3s ease 0.4s, padding 0.3s ease 0.4s, border-width 0.3s ease 0.4s;
+  transition-delay: 0s, 0s, 0.4s, 0.4s, 0.4s;
+}
+
+.li.li-satu {
+  max-height: 0 !important;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top-width: 0;
+}
+/* Kolom diskon terkunci saat saklar Off */
+.dk-in:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: var(--head);
+}
+
+/* Harga normal di tabel Atur Diskon dicetak tebal */
+.dk-normal {
+  font-weight: 700;
+}
+
+/* Kolom cari di tabel Atur Diskon */
+.dk-cari {
+  display: flex;
+  padding: 0 20px 14px;
+}
+
+.dk-cari .search {
+  margin-left: 0;
+}
+
+/* Judul Atur Diskon tidak tertutup bar atas saat pindah halaman */
+.dk-sec {
+  scroll-margin-top: 80px;
+}
+
+/* Tanpa teks keterangan, tombol Simpan tetap di kanan */
+.dk-bar .dk-act {
+  margin-left: auto;
+}
+
+/* Cari di kiri, status + tombol Simpan di kanan, satu baris */
+.dk-bar .search {
+  margin-left: 0;
+}
+
+/* ===== Kelola Koleksi (khusus penjualan): Judul, Harga jual, Terjual, Aksi ===== */
+.arow-jual {
+  grid-template-columns: 2.6fr 1fr 1fr 0.8fr 1fr;
+}
+
+/* ===== Kelola Pinjaman: Judul, Stok tersedia, Sedang dipinjam, Total eksemplar ===== */
+.arow-kp {
+  grid-template-columns: 2.6fr 1.2fr 1.2fr;
+}
+
+#kelola-pinjaman h2 {
+  scroll-margin-top: 80px;
+}
+
+#kelola-pinjaman .stats {
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+#kelola-pinjaman .chips {
+  margin-bottom: 14px;
+}
+
+@media (min-width: 861px) {
+  #kelola-pinjaman .arow > :nth-child(n + 2) {
+    text-align: center;
+  }
+
+  #kelola-pinjaman .arow .stok-ed {
+    justify-content: center;
+  }
+
+  #kelola-pinjaman .arow > div > .pill {
+    margin-left: 8px;
+  }
+}
+
+@media (max-width: 860px) {
+  .arow-jual,
+  .arow-kp {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* ===== Layar kecil: Kelola Pinjaman (judul, lalu dua kolom berlabel) ===== */
+@media (max-width: 860px) {
+  #kelola-pinjaman .arow:not(.th) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 14px;
+    padding: 14px 16px;
+  }
+
+  #kelola-pinjaman .arow:not(.th) > .t {
+    grid-column: 1 / -1;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  #kelola-pinjaman .arow:not(.th) > [data-l] {
+    grid-column: auto;
+    min-width: 0;
+    text-align: left;
+  }
+
+  #kelola-pinjaman .arow > [data-l]::before {
+    content: attr(data-l);
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  #kelola-pinjaman .arow .stok-ed {
+    justify-content: flex-start;
+  }
+
+  #kelola-pinjaman .arow .num {
+    line-height: 30px;
+  }
+
+  #kelola-pinjaman .arow > div > .pill {
+    margin-left: 0;
+  }
+}
+
+/* ===== Layar kecil: Kelola Koleksi (opsi C: chip harga & terjual, stepper + tombol sebaris) ===== */
+@media (max-width: 860px) {
+  #koleksi .arow:not(.th) {
+    grid-template-columns: 40px auto minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 14px 16px;
+    align-items: center;
+  }
+
+  /* Sampul dan teks judul ikut menjadi sel grid */
+  #koleksi .arow:not(.th) > .t {
+    display: contents;
+  }
+
+  #koleksi .arow:not(.th) > .t > .cover,
+  #koleksi .arow:not(.th) > .t > .bk {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  #koleksi .arow:not(.th) > .t > span {
+    grid-column: 2 / -1;
+    grid-row: 1;
+    align-self: end;
+    min-width: 0;
+  }
+
+  /* Harga jual dan Terjual jadi chip */
+  #koleksi .arow:not(.th) > .num {
+    grid-row: 2;
+    align-self: start;
+    justify-self: start;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 99px;
+    background: var(--head);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  #koleksi .arow > .num[data-l="Harga jual"] {
+    grid-column: 2;
+  }
+
+  #koleksi .arow > .num[data-l="Terjual"] {
+    grid-column: 3;
+  }
+
+  #koleksi .arow > .num[data-l="Harga jual"]::before {
+    content: none;
+  }
+
+  #koleksi .arow > .num[data-l="Terjual"]::before {
+    content: attr(data-l);
+    font-weight: 500;
+    color: var(--muted);
+  }
+
+  #koleksi .arow .num small {
+    display: inline;
+    margin: 0;
+    font-size: 0.72rem;
+  }
+
+  /* Baris bawah: stepper kiri, tombol kanan, dengan garis pemisah */
+  #koleksi .arow:not(.th) > [data-l="Stok belanja"] {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    margin-top: 2px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+  }
+
+  #koleksi .arow > [data-l="Stok belanja"]::before {
+    content: none;
+  }
+
+  #koleksi .arow .stok-ed {
+    justify-content: flex-start;
+  }
+
+  #koleksi .arow:not(.th) > .a-act {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: end;
+    margin-top: 2px;
+    padding-top: 12px;
+    align-self: stretch;
+    align-items: center;
+  }
+}
+
+/* ===== Layar kecil: Atur Diskon Buku (opsi C: satu baris harga, diskon + saklar sebaris) ===== */
+@media (max-width: 760px) {
+  /* Kolom cari di kiri, tombol Simpan di kanan, satu baris */
+  .dk-bar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dk-bar .search {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    order: 1;
+  }
+
+  /* Pembungkus dilebur agar tombol dan status menjadi anak langsung .dk-bar */
+  .dk-bar .dk-act {
+    display: contents;
+  }
+
+  .dk-bar .dk-act .btn {
+    flex: none;
+    order: 2;
+    min-height: 38px;
+    padding: 0 14px;
+    white-space: nowrap;
+  }
+
+  /* Teks status (jika ada) tampil di baris sendiri di bawahnya */
+  .dk-bar .dk-status {
+    order: 3;
+    flex: 1 1 100%;
+  }
+
+  .dk-status:empty {
+    display: none;
+  }
+
+  /* Baris buku: judul / harga / diskon + saklar */
+  .dk-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 12px 14px;
+    padding: 14px 16px;
+    align-items: center;
+  }
+
+  .dk-row > .dk-judul {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  /* Harga normal digabung ke baris harga akhir (yang sudah memuat harga coret dan harga diskon) */
+  .dk-row > .dk-normal {
+    display: none;
+  }
+
+  .dk-row > .dk-akhir {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .dk-row > .dk-akhir::before {
+    content: none;
+  }
+
+  .dk-row > .dk-akhir s {
+    font-size: 0.85rem;
+    font-weight: 400;
+  }
+
+  .dk-row > .dk-akhir s::after {
+    content: "\2192";
+    margin-left: 8px;
+    color: var(--muted);
+    text-decoration: none;
+    display: inline-block;
+  }
+
+  .dk-row > .dk-akhir b {
+    font-size: 1.1rem;
+  }
+
+  /* Diskon: label, kotak, tanda % */
+  .dk-row > .dk-c {
+    grid-column: 1;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dk-row > .dk-c::before {
+    content: "Diskon";
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .dk-row > .dk-c::after {
+    content: "%";
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .dk-row .dk-in {
+    width: 76px;
+    min-height: 40px;
+    text-align: right;
+  }
+
+  /* Saklar On / Off (checkbox asli tetap dipakai, hanya tampilannya diubah) */
+  .dk-row > .dk-aktif {
+    grid-column: 2;
+    grid-row: 3;
+    flex-wrap: nowrap;
+    justify-self: end;
+    gap: 8px;
+  }
+
+  .dk-row > .dk-aktif::before {
+    content: none;
+  }
+}
+
+/* ===== Saklar On / Off Atur Diskon: sama di semua ukuran layar (checkbox asli tetap dipakai) ===== */
+.dk-row .dk-cb {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  border-radius: 99px;
+  background:
+    radial-gradient(circle at var(--kx, 12px) 50%, #ffffff 9px, transparent 10px),
+    var(--muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dk-row .dk-cb:checked {
+  --kx: 28px;
+  background:
+    radial-gradient(circle at var(--kx, 12px) 50%, #ffffff 9px, transparent 10px),
+    var(--blue);
+}
+
+.dk-row .dk-cb:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.dk-row .dk-onoff {
+  min-width: 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* ===== Layar kecil: Permintaan Pinjam (judul, tanggal berlabel, tombol Tolak dan Izinkan sebaris) ===== */
+@media (max-width: 860px) {
+  #permintaan .arow:not(.th) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 14px 16px;
+  }
+
+  #permintaan .arow:not(.th) > .t,
+  #permintaan .arow:not(.th) > div:not(.t):not(.a-act),
+  #permintaan .arow:not(.th) > .a-act {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  /* Tanggal: label "Diajukan" dan garis pemisah di atasnya */
+  #permintaan .arow:not(.th) > div:not(.t):not(.a-act) {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.82rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #permintaan .arow:not(.th) > div:not(.t):not(.a-act)::before {
+    content: "Diajukan ";
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  /* Dua tombol sama lebar: Izinkan di kiri, Tolak di kanan */
+  #permintaan .arow .a-act {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  #permintaan .arow .a-act .btn {
+    width: 100%;
+    min-height: 40px;
+  }
+
+  #permintaan .arow .a-act .btn-ok {
+    order: 1;
+  }
+
+  #permintaan .arow .a-act .btn-bad {
+    order: 2;
+  }
+}
+
+/* ===== Layar kecil: Peminjaman (opsi C: pil status di kanan atas, garis waktu Dipinjam -> Jatuh tempo) ===== */
+@media (max-width: 860px) {
+  #peminjaman .arow:not(.th) {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto;
+    gap: 0;
+    padding: 14px 16px;
+    align-items: start;
+  }
+
+  /* Baris 1: judul di kiri, pil status di kanan */
+  #peminjaman .arow:not(.th) > .t {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    padding-bottom: 12px;
+  }
+
+  #peminjaman .arow:not(.th) > :nth-child(4) {
+    grid-column: 4;
+    grid-row: 1;
+    padding-left: 10px;
+    justify-self: end;
+  }
+
+  /* Baris 2: Dipinjam  ->  Jatuh tempo, garis pemisah menyambung */
+  #peminjaman .arow:not(.th) > :nth-child(2),
+  #peminjaman .arow:not(.th) > :nth-child(3) {
+    grid-row: 2;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #peminjaman .arow:not(.th) > :nth-child(2) {
+    grid-column: 1;
+  }
+
+  #peminjaman .arow:not(.th) > :nth-child(3) {
+    grid-column: 3 / 5;
+    text-align: right;
+  }
+
+  #peminjaman .arow:not(.th) > :nth-child(2)::before,
+  #peminjaman .arow:not(.th) > :nth-child(3)::before {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  #peminjaman .arow:not(.th) > :nth-child(2)::before {
+    content: "Dipinjam";
+  }
+
+  #peminjaman .arow:not(.th) > :nth-child(3)::before {
+    content: "Jatuh tempo";
+  }
+
+  /* Panah penghubung (elemen semu milik baris itu sendiri) */
+  #peminjaman .arow:not(.th)::after {
+    content: "\2192";
+    grid-column: 2;
+    grid-row: 2;
+    align-self: stretch;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px 10px 1px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    line-height: 1.3;
+  }
+}
+
+/* ===== Denda ===== */
+/* Elemen tambahan untuk HP disembunyikan di layar lebar; pembungkus jumlah denda dilebur */
+#kelola-denda .fine-by,
+#kelola-denda .fine-due,
+#kelola-denda .fine-sub {
+  display: none;
+}
+
+#kelola-denda .fine-r2 {
+  display: contents;
+}
+
+/* Layar kecil: sampul, judul + penulis, pil status; lalu Denda dan Jatuh tempo; ringkasan; tombol */
+@media (max-width: 860px) {
+  #kelola-denda .fine {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "cover info pill"
+      "r2    r2   r2"
+      "sub   sub  sub"
+      "btn   btn  btn";
+    gap: 0 12px;
+    align-items: start;
+    padding: 14px 16px;
+  }
+
+  #kelola-denda .fine .t {
+    display: contents;
+  }
+
+  #kelola-denda .fine .t > :first-child {
+    grid-area: cover;
+    width: 40px;
+    height: 56px;
+    align-self: start;
+  }
+
+  #kelola-denda .fine .t > span {
+    grid-area: info;
+    align-self: center;
+    min-width: 0;
+  }
+
+  #kelola-denda .fine .t b {
+    font-size: 0.9rem;
+    line-height: 1.3;
+  }
+
+  #kelola-denda .fine .fine-ket {
+    display: none;
+  }
+
+  #kelola-denda .fine .fine-by {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.8rem;
+  }
+
+  #kelola-denda .fine > .pill {
+    grid-area: pill;
+    justify-self: end;
+    align-self: start;
+    white-space: nowrap;
+  }
+
+  #kelola-denda .fine .fine-r2 {
+    grid-area: r2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  #kelola-denda .fine .fine-r2 > [data-l]::before {
+    content: attr(data-l);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  #kelola-denda .fine .fine-amt {
+    min-width: 0;
+    text-align: left;
+    font-size: 1.15rem;
+    white-space: nowrap;
+  }
+
+  #kelola-denda .fine .fine-due {
+    display: block;
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #kelola-denda .fine .fine-sub {
+    grid-area: sub;
+    display: block;
+    margin-top: 10px;
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  #kelola-denda .fine > .btn {
+    grid-area: btn;
+    width: 100%;
+    min-height: 40px;
+    margin-top: 12px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Total: kotak abu-abu tertutup */
+  #kelola-denda .denda-total {
+    margin: 12px 16px 16px;
+    padding: 12px 14px;
+    border-top: 0;
+    border-radius: 8px;
+    font-size: 0.85rem;
+  }
+}
+
+/* ===== Layar kecil: baris Transaksi dan Aktivitas (judul + pil status, lalu tanggal dan jumlah) ===== */
+@media (max-width: 560px) {
+  :is(#logList, #dashAct) .li {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "cover info pill"
+      "meta  meta meta"
+      "btn   btn  btn";
+    gap: 0 12px;
+    align-items: start;
+    padding: 14px 16px;
+  }
+
+  /* Sampul dan teks judul ikut menjadi sel grid */
+  :is(#logList, #dashAct) .li > .t {
+    display: contents;
+  }
+
+  :is(#logList, #dashAct) .li > .t > :first-child {
+    grid-area: cover;
+    align-self: start;
+  }
+
+  :is(#logList, #dashAct) .li > .t > span {
+    grid-area: info;
+    align-self: center;
+    min-width: 0;
+  }
+
+  :is(#logList, #dashAct) .li > .pill {
+    grid-area: pill;
+    justify-self: end;
+    align-self: start;
+    white-space: nowrap;
+  }
+
+  /* Tanggal di kiri, jumlah (jika ada) di kanan, dengan garis pemisah */
+  :is(#logList, #dashAct) .li > .li-r {
+    grid-area: meta;
+    display: flex;
+    align-items: baseline;
+    margin: 12px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  :is(#logList, #dashAct) .li > .li-r b {
+    display: inline;
+    order: 2;
+    margin-left: auto;
+    font-size: 1rem;
+  }
+
+  /* Tombol Izinkan / Tolak (permintaan yang masih menunggu): selebar kartu, sebaris */
+  :is(#logList, #dashAct) .li > .a-act {
+    grid-area: btn;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  :is(#logList, #dashAct) .li > .a-act .btn {
+    width: 100%;
+    min-height: 40px;
+  }
+}
+/* ===== Ulasan mahasiswa: tampilan kartu (header, kotak rating & isi, tombol selebar kartu) ===== */
+#ulList:empty { display: none; }
+
+#ulList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 14px;
+  padding: 14px;
+  border-top: 1px solid var(--line);
+}
+
+#ulList .li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "cover info pill"
+    "isi   isi  isi"
+    "btn   btn  btn";
+  gap: 0 12px;
+  align-items: start;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+/* Sampul dan teks judul ikut menjadi sel grid */
+#ulList .li > .t {
+  display: contents;
+}
+
+#ulList .li > .t > :first-child {
+  grid-area: cover;
+  align-self: start;
+}
+
+#ulList .li > .t > span {
+  grid-area: info;
+  align-self: center;
+  min-width: 0;
+}
+
+#ulList .li > .t b {
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+/* Label Baru / Dibaca di kanan atas */
+#ulList .li > .pill {
+  grid-area: pill;
+  justify-self: end;
+  align-self: start;
+  white-space: nowrap;
+}
+
+/* Kotak rating + isi ulasan */
+#ulList .li > .kom-teks {
+  grid-area: isi;
+  flex: none;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--head);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  order: 0;
+}
+
+#ulList .li > .kom-teks br {
+  display: none;
+}
+
+#ulList .li > .kom-teks .ul-rate {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+/* Tombol selebar kartu, sebaris dan sama besar */
+#ulList .li > .a-act {
+  grid-area: btn;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+#ulList .li > .a-act:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+#ulList .li > .a-act .btn {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+}
+
+/* ===== Header Ulasan: judul di kiri, ringkasan berupa chip di kanan ===== */
+#ulasan .tbl-h {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 14px 18px;
+}
+
+#ulasan .tbl-h > b {
+  font-size: 1rem;
+}
+
+#ulRingkas {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ul-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ul-chip-star {
+  color: var(--ink);
+}
+
+.ul-chip-ic {
+  color: #f5a623;
+  font-size: 0.95rem;
+  line-height: 1;
+}

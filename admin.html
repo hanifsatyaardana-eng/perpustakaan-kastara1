@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>ADMIN | PERPUSTAKAAN KASTARA</title>
+    <link rel="icon" href="kastara logo web.png" type="image/png">
+    <script>
+      /* Hanya admin yang boleh masuk; selain itu kembali ke halaman login */
+      (function () {
+        var akun = null;
+        try { akun = localStorage.getItem("perpus-akun"); } catch (e) {}
+        if (akun !== "admin") { location.replace("index.html#login"); return; }
+        if (!location.hash) location.replace("#dashboard");
+
+        /* Tema tersimpan (sama dengan halaman mahasiswa) */
+        var t = null;
+        try { t = localStorage.getItem("perpus-theme"); } catch (e) {}
+        if (t !== "dark" && t !== "light") {
+          t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=20261131">
+    <link rel="stylesheet" href="admin.css?v=20261130">
+    <style>
+      .arow.arow-req{grid-template-columns:2.4fr 1.4fr 1.6fr}
+      /* Dropdown menu samping */
+      .nav-parent{display:flex;align-items:center;width:100%;border:0;text-align:left;cursor:pointer}
+      .nav-parent .np-label{flex:1}
+      .nav-parent .np-chev{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s ease}
+      .nav-group.tutup .np-chev{transform:rotate(-90deg)}
+      /* Animasi buka/tutup submenu (diperlambat) */
+      .nav-sub{display:grid;grid-template-rows:1fr;margin-top:2px;opacity:1;visibility:visible;transition:grid-template-rows .45s ease,opacity .35s ease .05s,margin-top .45s ease}
+      .nav-sub-in{min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:2px}
+      .nav-group.tutup .nav-sub{grid-template-rows:0fr;opacity:0;margin-top:0;visibility:hidden;transition:grid-template-rows .45s ease,opacity .25s ease,margin-top .45s ease,visibility 0s linear .45s}
+      .app aside nav .nav-sub a{padding:10px 16px;font-size:.86rem}
+      .nav-sub .ic-sub{visibility:hidden}
+      @media (prefers-reduced-motion:reduce){
+        .nav-sub,.nav-group.tutup .nav-sub,.nav-parent .np-chev{transition-duration:.01s;transition-delay:0s}
+      }
+      @media (min-width:861px){
+        .app.mini .nav-parent{display:none}
+        .app.mini .nav-group.tutup .nav-sub{grid-template-rows:1fr;opacity:1;visibility:visible;margin-top:0}
+        .app.mini .nav-sub{margin-top:0}
+        .app.mini .nav-sub,.app.mini .nav-sub-in{overflow:visible}
+        .app.mini .nav-sub-in{gap:4px}
+        .app.mini .nav-sub a{font-size:0;gap:0;justify-content:center;padding-left:0;padding-right:0;opacity:1}
+        .app.mini .nav-sub .ic-sub{visibility:visible}
+      }
+    </style>
+</head>
+<body class="admin">
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-user" viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="M20 20l-3.5-3.5"/>
+    </symbol>
+    <symbol id="i-out" viewBox="0 0 24 24">
+      <path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"/>
+      <path d="M15 8l4 4-4 4M19 12H9"/>
+    </symbol>
+  </svg>
+
+  <div class="app">
+    <aside>
+      <div class="brand">
+        <img src="kastara logo web.png" alt="Logo KASTARA">
+        <div class="bx"><small>PANEL ADMIN</small><b>KASTARA</b></div>
+      </div>
+
+      <nav>
+        <a href="#dashboard">
+          <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          Dashboard
+        </a>
+        <div class="nav-group" id="navKelola">
+          <button type="button" class="nav-parent" id="navKelolaBtn" aria-expanded="true" aria-controls="navKelolaSub">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.4 5.3 8.2 4.8 5.5 4.8 4.1 4.8 3 5 2 5.4v13.4c1-.4 2.1-.6 3.5-.6 2.7 0 4.9.5 6.5 1.7V6.5zm1 0v13.4c1.6-1.2 3.8-1.7 6.5-1.7 1.4 0 2.5.2 3.5.6V5.4c-1-.4-2.1-.6-3.5-.6-2.7 0-4.9.5-6.5 1.7z"/></svg>
+            <span class="np-label">Kelola Buku</span>
+            <svg class="np-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="nav-sub" id="navKelolaSub">
+            <div class="nav-sub-in">
+            <a href="#kelola-pinjaman">
+              <svg class="ic ic-s ic-sub" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4"/><path d="M3 17l9 4 9-4"/></svg>
+              Pinjaman
+            </a>
+            <a href="#koleksi">
+              <svg class="ic ic-sub" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10.4 5.3 8.2 4.8 5.5 4.8 4.1 4.8 3 5 2 5.4v13.4c1-.4 2.1-.6 3.5-.6 2.7 0 4.9.5 6.5 1.7V6.5zm1 0v13.4c1.6-1.2 3.8-1.7 6.5-1.7 1.4 0 2.5.2 3.5.6V5.4c-1-.4-2.1-.6-3.5-.6-2.7 0-4.9.5-6.5 1.7z"/></svg>
+              Koleksi
+            </a>
+            </div>
+          </div>
+        </div>
+        <a href="#permintaan">
+          <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M9 13l2 2 4-4"/></svg>
+          Permintaan
+          <b class="nav-count" id="navMinta" hidden>0</b>
+        </a>
+        <a href="#peminjaman">
+          <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg>
+          Peminjaman
+          <b class="nav-count" id="navPinjam" hidden>0</b>
+        </a>
+        <a href="#kelola-denda">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v2H2V6a1 1 0 0 1 1-1zM2 10h20v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>
+          Denda
+          <b class="nav-count" id="navDenda" hidden>0</b>
+        </a>
+        <a href="#transaksi">
+          <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+          Transaksi
+        </a>
+        <a href="#ulasan">
+          <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+          Ulasan
+          <b class="nav-count" id="navUlasan" hidden>0</b>
+        </a>
+        <a href="#chat">
+          <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width:1.8"><path d="M4.05 19.15L9.3 15.4H16.5a2.3 2.3 0 0 0 2.3-2.3V5.95a2.3 2.3 0 0 0-2.3-2.3H3.85a2.3 2.3 0 0 0-2.3 2.3V13.1a2.3 2.3 0 0 0 2.3 2.3H4.05z"/><path d="M20.6 4.1a2 2 0 0 1 2 2v9.6a2 2 0 0 1-2 2h-.8v3.6l-5-3.6H9.8"/><circle cx="6.2" cy="8.9" r="1.05" style="fill:currentColor;stroke:none"/><circle cx="10.2" cy="8.9" r="1.05" style="fill:currentColor;stroke:none"/><circle cx="14.25" cy="8.9" r="1.05" style="fill:currentColor;stroke:none"/></svg>
+          Chat Mahasiswa
+          <b class="nav-count" id="navChat" hidden>0</b>
+        </a>
+        <a href="#pengumuman">
+          <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/></svg>
+          Pengumuman
+        </a>
+      </nav>
+
+      <a class="logout" href="index.html#login">
+        <svg class="ic ic-s" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg>
+        Keluar
+      </a>
+    </aside>
+
+    <div class="main">
+      <div class="top">
+        <div class="top-l">
+          <button class="burger" id="burger" type="button" aria-label="Buka atau tutup menu samping" aria-expanded="true">
+            <span></span><span></span><span></span>
+          </button>
+          <span class="welcome">Panel Admin Perpustakaan KASTARA</span>
+        </div>
+        <div class="me">
+          <button class="icon-btn theme-btn" id="themeToggle" type="button" aria-label="Ganti ke mode gelap" title="Ganti ke mode gelap">
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          </button>
+
+          <!-- Lonceng notifikasi -->
+          <div class="notif">
+            <button class="icon-btn" id="bell" type="button" aria-label="Notifikasi" aria-expanded="false" aria-controls="notifPanel">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <b class="badge" hidden>0</b>
+            </button>
+            <div class="notif-panel" id="notifPanel" hidden>
+              <div class="np-head"><span>Notifikasi</span></div>
+              <div class="np-empty" id="npEmpty">Belum ada notifikasi.</div>
+              <div class="np-list" id="npList"></div>
+              <div class="np-foot"><button type="button" class="np-clear" id="npClear" hidden>Hapus semua</button></div>
+            </div>
+          </div>
+
+          <div class="acct">
+            <button class="acct-btn" id="acctBtn" type="button" aria-label="Menu akun" aria-expanded="false" aria-controls="acctPanel">
+              <i class="icon-btn user-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></i>
+              <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="acct-panel" id="acctPanel" hidden>
+              <div class="ap-head">
+                <div class="ap-av"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-user"/></svg></div>
+                <div class="ap-id">
+                  <b>Admin</b>
+                  <small>Administrator</small>
+                </div>
+              </div>
+              <a class="ap-item" href="index.html#katalog" id="lihatAnggota">
+                <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                Lihat halaman mahasiswa
+              </a>
+              <a class="ap-item ap-logout" href="index.html#login">
+                <svg class="ap-ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-out"/></svg>
+                Keluar
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="content">
+
+        <!-- ========== Dashboard ========== -->
+        <section class="view" id="dashboard">
+          <h2>Dashboard</h2>
+          <a class="alert" id="dashAlert" href="#permintaan" hidden>
+            <b id="dashAlertN">0</b>
+            <span>permintaan pinjam menunggu izin Anda</span>
+            <em>Tinjau →</em>
+          </a>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-l">Total koleksi</span>
+              <b class="stat-n" id="stKoleksi">0</b>
+              <small id="stKoleksiSub">judul buku</small>
+            </div>
+            <div class="stat">
+              <span class="stat-l">Sedang dipinjam</span>
+              <b class="stat-n" id="stPinjam">0</b>
+              <small id="stTelat">0 terlambat</small>
+            </div>
+            <div class="stat">
+              <span class="stat-l">Denda belum dibayar</span>
+              <b class="stat-n s-bad" id="stDenda">Rp 0</b>
+              <small id="stDendaSub">0 tagihan</small>
+            </div>
+            <div class="stat">
+              <span class="stat-l">Total penjualan</span>
+              <b class="stat-n s-ok" id="stJual">Rp 0</b>
+              <small id="stJualSub">0 buku terjual</small>
+            </div>
+            <div class="stat">
+              <span class="stat-l">Ulasan rating mahasiswa</span>
+              <b class="stat-n s-star" id="stRating">&ndash;</b>
+              <small id="stRatingSub">0 ulasan</small>
+            </div>
+          </div>
+
+          <div class="dash-grid">
+            <div class="table">
+              <div class="tbl-h"><b>Aktivitas terbaru</b><a class="link" href="#transaksi">Lihat semua</a></div>
+              <div class="empty" id="dashActEmpty">Belum ada aktivitas.</div>
+              <div id="dashAct"></div>
+            </div>
+            <div class="table">
+              <div class="tbl-h"><b>Buku terlaris</b></div>
+              <div class="empty" id="dashTopEmpty">Belum ada penjualan.</div>
+              <div id="dashTop"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== Kelola Koleksi ========== -->
+        <section class="view" id="koleksi">
+          <h2>Kelola Koleksi</h2>
+          <div class="chips">
+            <div class="search">
+              <label class="sr" for="cariKoleksi">Cari koleksi</label>
+              <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="cariKoleksi" type="search" placeholder="Cari judul atau penulis…" autocomplete="off">
+            </div>
+          </div>
+          <div class="table">
+            <div class="arow arow-jual th">
+              <span>JUDUL</span><span>STOK BELANJA</span><span>HARGA JUAL</span><span>TERJUAL</span><span>AKSI</span>
+            </div>
+            <div id="koleksiList"></div>
+            <div class="empty" id="koleksiEmpty" hidden>Tidak ada koleksi yang cocok.</div>
+            <div class="pager" id="koleksiPager" role="navigation" aria-label="Halaman koleksi" hidden></div>
+            <div class="foot" id="koleksiFoot"></div>
+          </div>
+
+          <h2 class="dk-sec">Atur Diskon Buku</h2>
+          <div class="table dk-tbl">
+            <div class="dk-bar">
+              <div class="search">
+                <label class="sr" for="cariDiskon">Cari buku diskon</label>
+                <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+                <input id="cariDiskon" type="search" placeholder="Cari judul atau penulis…" autocomplete="off">
+              </div>
+              <div class="dk-act">
+                <span id="diskonStatus" class="dk-status" role="status" aria-live="polite"></span>
+                <button class="btn" id="diskonSimpan" type="button">Simpan perubahan</button>
+              </div>
+            </div>
+            <div class="dk-row dk-th"><span>Buku</span><span>Harga normal</span><span>Diskon (%)</span><span>Harga akhir</span><span>Aktif</span></div>
+            <div id="diskonList"></div>
+            <div class="empty" id="diskonEmpty" hidden>Tidak ada buku yang cocok.</div>
+            <div class="pager" id="diskonPager" role="navigation" aria-label="Halaman diskon buku" hidden></div>
+            <div class="foot" id="diskonFoot"></div>
+          </div>
+        </section>
+
+        <!-- ========== Kelola Pinjaman (stok & jumlah dipinjam) ========== -->
+        <section class="view" id="kelola-pinjaman">
+          <h2>Kelola Pinjaman</h2>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-l">Stok pinjam</span>
+              <b class="stat-n" id="kpTersedia">0</b>
+              <small id="kpHabis">0 judul habis</small>
+            </div>
+            <div class="stat">
+              <span class="stat-l">Sedang dipinjam</span>
+              <b class="stat-n" id="kpPinjam">0</b>
+              <small id="kpTelat">0 terlambat</small>
+            </div>
+          </div>
+          <div class="chips">
+            <div class="search">
+              <label class="sr" for="cariKP">Cari buku</label>
+              <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="cariKP" type="search" placeholder="Cari judul atau penulis…" autocomplete="off">
+            </div>
+          </div>
+          <div class="table">
+            <div class="arow arow-kp th">
+              <span>JUDUL</span><span>STOK PINJAM</span><span>SEDANG DIPINJAM</span>
+            </div>
+            <div id="kpList"></div>
+            <div class="empty" id="kpEmpty" hidden>Tidak ada buku yang cocok.</div>
+            <div class="pager" id="kpPager" role="navigation" aria-label="Halaman kelola pinjaman" hidden></div>
+            <div class="foot" id="kpFoot"></div>
+          </div>
+        </section>
+
+        <!-- ========== Permintaan pinjam ========== -->
+        <section class="view" id="permintaan">
+          <h2>Permintaan Pinjam</h2>
+          <div class="table">
+            <div class="arow th arow-req">
+              <span>JUDUL</span><span>DIAJUKAN</span><span>AKSI</span>
+            </div>
+            <div class="empty" id="reqEmpty">Tidak ada permintaan yang menunggu.</div>
+            <div id="reqList"></div>
+          </div>
+        </section>
+
+        <!-- ========== Peminjaman ========== -->
+        <section class="view" id="peminjaman">
+          <h2>Peminjaman</h2>
+          <div class="table">
+            <div class="arow th arow-loan">
+              <span>JUDUL</span><span>DIPINJAM</span><span>JATUH TEMPO</span><span>STATUS</span>
+            </div>
+            <div class="empty" id="loanEmpty">Tidak ada buku yang sedang dipinjam.</div>
+            <div id="loanList"></div>
+          </div>
+        </section>
+
+        <!-- ========== Denda ========== -->
+        <section class="view" id="kelola-denda">
+          <h2>Denda</h2>
+          <div class="table">
+            <div class="empty" id="fineEmpty">Tidak ada denda.</div>
+            <div id="fineList"></div>
+            <div class="denda-total" id="fineTotal" hidden>
+              <span>Total denda belum dibayar</span>
+              <b id="fineTotalNum">Rp 0</b>
+            </div>
+          </div>
+        </section>
+
+        <!-- ========== Transaksi ========== -->
+        <section class="view" id="transaksi">
+          <h2>Transaksi</h2>
+          <div class="chips">
+            <div class="seg" role="group" aria-label="Filter jenis transaksi">
+              <button type="button" class="seg-b cur" data-f="semua">Semua</button>
+              <button type="button" class="seg-b" data-f="pinjam">Pinjam</button>
+              <button type="button" class="seg-b" data-f="kembali">Kembali</button>
+              <button type="button" class="seg-b" data-f="beli">Beli</button>
+            </div>
+            <button class="btn out" type="button" id="btnCsv">Unduh CSV</button>
+            <button class="btn out btn-bad" type="button" id="btnHapusLog">Hapus log</button>
+          </div>
+          <div class="table">
+            <div class="empty" id="logEmpty">Belum ada transaksi.</div>
+            <div id="logList"></div>
+            <div class="pager" id="logPager" hidden></div>
+          </div>
+        </section>
+
+        <!-- ========== Ulasan mahasiswa ========== -->
+        <section class="view" id="ulasan">
+          <h2>Ulasan Mahasiswa</h2>
+          <div class="chips">
+            <button class="btn out" type="button" id="btnBacaUlasan">Tandai semua dibaca</button>
+            <button class="btn out btn-bad" type="button" id="btnHapusUlasan">Hapus semua</button>
+          </div>
+          <div class="table">
+            <div class="tbl-h"><b>Rating &amp; ulasan buku</b><span id="ulRingkas">0 ulasan</span></div>
+            <div class="empty" id="ulEmpty">Belum ada ulasan dari mahasiswa.</div>
+            <div id="ulList"></div>
+          </div>
+        </section>
+
+        <!-- ========== Chat mahasiswa ========== -->
+        <section class="view" id="chat">
+          <h2>Chat Mahasiswa</h2>
+          <div class="chat">
+            <div class="chat-head">
+              <span class="chat-av" aria-hidden="true">M</span>
+              <div class="chat-who"><b>Mahasiswa</b><small id="chatStatus">Offline</small></div>
+              <div class="chat-tools">
+                <button type="button" id="btnTelp" aria-label="Telepon" title="Telepon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+                <button type="button" id="btnVideo" aria-label="Video call" title="Video call"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg></button>
+              </div>
+              <div class="chat-more">
+                <button type="button" id="btnChatMenu" aria-label="Menu lainnya" title="Lainnya" aria-haspopup="menu" aria-expanded="false" aria-controls="chatMenu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/></svg></button>
+                <div class="chat-menu" id="chatMenu" role="menu" hidden>
+                  <button type="button" role="menuitem" data-aksi="cari"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Cari chat</button>
+                  <button type="button" role="menuitem" data-aksi="blokir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg><span id="lblBlokir">Blokir</span></button>
+                  <button type="button" role="menuitem" data-aksi="hapus" class="cm-bad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>Hapus percakapan</button>
+                </div>
+              </div>
+            </div>
+            <div class="chat-cari" id="chatCari" hidden>
+              <label class="sr" for="chatCariIn">Cari di percakapan</label>
+              <svg class="s-ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg>
+              <input id="chatCariIn" type="search" placeholder="Cari pesan…" autocomplete="off">
+              <span class="cc-n" id="chatCariN" aria-live="polite"></span>
+              <button type="button" id="chatCariAtas" aria-label="Hasil sebelumnya (lebih lama)" title="Sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+              <button type="button" id="chatCariBawah" aria-label="Hasil berikutnya (lebih baru)" title="Berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+              <button type="button" id="chatCariTutup" aria-label="Tutup pencarian" title="Tutup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="chat-pin" id="chatPin" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l-1 6 4 4H6l4-4z"/><path d="M12 13v8"/></svg>
+              <button type="button" class="cp-teks" id="chatPinTeks" title="Lihat pesan tersemat"><small>Pesan tersemat</small><span id="chatPinIsi"></span></button>
+              <button type="button" class="cp-x" id="chatPinLepas" aria-label="Lepas sematan" title="Lepas sematan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="chat-log" id="chatLog" aria-live="polite"></div>
+            <div class="chat-balas" id="chatBalas" hidden>
+              <div class="cb-isi"><b id="chatBalasNama"></b><span id="chatBalasTeks"></span></div>
+              <button type="button" class="cp-x" id="chatBalasTutup" aria-label="Batal membalas" title="Batal membalas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            </div>
+            <div class="chat-kabar" id="chatKabar" role="status" hidden></div>
+            <div class="chat-blok" id="chatBlok" hidden>
+              <span id="chatBlokTeks"></span>
+              <button type="button" class="btn out" id="chatBlokBuka" hidden>Buka blokir</button>
+            </div>
+            <form class="chat-form" id="chatForm">
+              <label class="sr" for="chatIn">Tulis balasan untuk mahasiswa</label>
+              <div class="chat-prev" id="chatPrev" hidden><img id="chatPrevImg" alt="Pratinjau foto"><button class="chat-prev-x" type="button" id="chatPrevHapus" aria-label="Hapus foto" title="Hapus foto">&times;</button></div>
+              <div class="chat-box">
+                <button class="chat-ic-btn" type="button" id="chatEmoji" aria-label="Emoji" aria-expanded="false" title="Emoji"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5h.01M15 9.5h.01"/></svg></button>
+                <textarea id="chatIn" rows="1" maxlength="500" placeholder="Ketik pesan…" autocomplete="off"></textarea>
+                <button class="chat-ic-btn" type="button" id="chatFoto" aria-label="Lampirkan" aria-haspopup="true" aria-expanded="false" title="Lampirkan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg></button>
+                <button class="chat-ic-btn" type="button" id="chatKamera" aria-label="Kamera" title="Kamera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg></button>
+                <input type="file" id="chatFile" accept="image/*" hidden>
+                <div class="attach-menu" id="attachMenu" hidden><button type="button" class="am-b am-dok" data-jenis="dokumen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span>Dokumen</span></button><button type="button" class="am-b am-foto" data-jenis="foto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Foto</span></button><button type="button" class="am-b am-vid" data-jenis="video"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg><span>Video</span></button></div>
+              </div>
+              <div class="chat-rec" id="chatRec" hidden><button class="chat-rec-batal" type="button" id="chatRecBatal" aria-label="Batalkan rekaman" title="Batalkan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 9h12l-1 12H7L6 9z"/></svg></button><span class="chat-rec-dot" aria-hidden="true"></span><span class="chat-rec-t" id="chatRecT" role="timer">0:00</span><span class="chat-rec-hint">Merekam&hellip;</span></div>
+              <button class="chat-kirim" id="chatKirim" type="submit" aria-label="Kirim pesan" title="Kirim"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.4 20.4l17.45-7.48a1 1 0 0 0 0-1.84L3.4 3.6a.993.993 0 0 0-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z"/></svg></button>
+              <button class="chat-kirim chat-mic" type="button" id="chatMic" aria-label="Rekam pesan suara" title="Rekam pesan suara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11z"/></svg></button>
+            </form>
+          </div>
+        </section>
+
+        <!-- ========== Pengumuman ========== -->
+        <section class="view" id="pengumuman">
+          <h2>Pengumuman</h2>
+          <form class="table ann-form" id="annForm">
+            <label for="annTeks">Isi pengumuman</label>
+            <textarea id="annTeks" rows="3" maxlength="160" required placeholder="Mis. Perpustakaan tutup pukul 12.00 hari Jumat."></textarea>
+            <div class="ann-row">
+              <button class="btn" type="submit">Kirim ke mahasiswa</button>
+            </div>
+          </form>
+
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ubah harga -->
+  <div class="bill-wrap" id="hargaModal" hidden>
+    <form class="bill adm-dialog" id="hargaForm" role="dialog" aria-modal="true" aria-labelledby="hargaTitle">
+      <b id="hargaTitle">Ubah harga</b>
+      <small id="hargaJudul"></small>
+      <label for="hargaInput">Harga jual (Rp)</label>
+      <input id="hargaInput" type="number" min="1000" step="500" required>
+      <div class="bill-act">
+        <button class="btn" type="submit">Simpan</button>
+        <button class="btn out" type="button" id="hargaBatal">Batal</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Telepon & video call -->
+  <div class="call" id="callBox" role="dialog" aria-modal="true" aria-labelledby="callNama" hidden>
+    <div class="call-card">
+      <video class="call-remote" id="callRemote" autoplay playsinline></video>
+      <div class="call-info">
+        <div class="call-av" id="callAv">A</div>
+        <b id="callNama">Admin</b>
+        <span id="callStatus">Memanggil&hellip;</span>
+        <small id="callNote"></small>
+      </div>
+      <video class="call-local" id="callLocal" autoplay playsinline muted hidden></video>
+      <div class="call-act">
+        <button class="call-b" type="button" id="callMute" aria-label="Matikan atau nyalakan mikrofon" title="Mikrofon" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button class="call-b" type="button" id="callCam" aria-label="Matikan atau nyalakan kamera" title="Kamera" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg></button>
+        <button class="call-b call-end" type="button" id="callEnd" aria-label="Akhiri panggilan" title="Akhiri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+        <button class="call-b call-no" type="button" id="callReject" aria-label="Tolak panggilan" title="Tolak" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+        <button class="call-b call-ok" type="button" id="callAccept" aria-label="Terima panggilan" title="Terima" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Menu opsi per pesan (balas, salin, sematkan, bintang, hapus) -->
+  <div class="chat-menu msg-menu" id="msgMenu" role="menu" hidden></div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="admin.js?v=20261131"></script>
+</body>
+</html>
